@@ -37,7 +37,7 @@ On older Ubuntu releases, `7zip` is called `p7zip-full`.
 ## Install
 
 ```sh
-git clone <this repository> xp-luna
+git clone https://github.com/MegaManx3163/xp-luna-plasma.git xp-luna
 cd xp-luna
 ./install.sh --iso ~/Downloads/windows-xp.iso --apply
 ```
