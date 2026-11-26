@@ -148,7 +148,9 @@ def window_mock(active=True, maximized=False, W=120, H=80):
     left = frames(part("FRAMELEFT"), 2)[i]
     right = frames(part("FRAMERIGHT"), 2)[i]
     bottom = frames(part("FRAMEBOTTOM"), 2)[i]
-    img = Image.new("RGBA", (W, H), (236, 233, 216, 255))
+    # transparent canvas: XP's rounded caption corners must stay see-through
+    img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    img.paste((236, 233, 216, 255), (BORDER, CAP_H, W - BORDER, H - BORDER))
     img.alpha_composite(nine(cap, (W, CAP_H), (28, 35, 9, 17)), (0, 0))
     img.alpha_composite(nine(left, (BORDER, H - CAP_H - BORDER), (2, 2, 0, 0)), (0, CAP_H))
     img.alpha_composite(nine(right, (BORDER, H - CAP_H - BORDER), (2, 2, 0, 0)), (W - BORDER, CAP_H))
