@@ -1,0 +1,14 @@
+{
+    "KPackageStructure": "KWin/Script",
+    "KPlugin": {
+        "Authors": [{ "Name": "local" }],
+        "Description": "Borderless windows that cover the screen (borderless-windowed games) become real fullscreen, so they draw above the taskbar",
+        "EnabledByDefault": true,
+        "Id": "xpborderlessfullscreen",
+        "License": "GPL-3.0-or-later",
+        "Name": "Borderless games above taskbar",
+        "Version": "0.1"
+    },
+    "X-Plasma-API": "javascript",
+    "X-Plasma-MainScript": "code/main.js"
+}

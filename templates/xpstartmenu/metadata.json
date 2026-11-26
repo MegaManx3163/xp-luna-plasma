@@ -1,0 +1,15 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [{ "Name": "local" }],
+        "Category": "Application Launchers",
+        "Description": "Windows XP style Start button and two-column Start menu",
+        "Icon": "start-here",
+        "Id": "org.local.xpstartmenu",
+        "License": "GPL-3.0-or-later",
+        "Name": "XP Start Menu",
+        "Version": "0.1"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0",
+    "X-Plasma-Provides": ["org.kde.plasma.launchermenu"]
+}

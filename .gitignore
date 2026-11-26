@@ -1,0 +1,11 @@
+# Everything taken from a Windows XP disc stays local: never commit it
+iso-extract/
+*.iso
+*.ISO
+
+# generated
+build/
+backup/
+preview/
+__pycache__/
+*.pyc
