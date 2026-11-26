@@ -6,6 +6,24 @@ Rectangle {
     id: root
     color: "#5A7EDC"
     readonly property real s: Math.max(1, height / 768)
+    // English or Brazilian Portuguese, following the system language
+    readonly property bool pt: {
+        const l = (Qt.uiLanguages && Qt.uiLanguages.length) ? Qt.uiLanguages[0] : Qt.locale().name
+        return l.toLowerCase().startsWith("pt")
+    }
+    readonly property var tr: pt ? ({
+        begin: "Para começar, clique no seu nome de usuário",
+        password: "Digite sua senha",
+        forgot: "Esqueceu a senha? Digite sua senha novamente.",
+        turnOff: "Desligar o computador",
+        hint: "Depois de fazer logon, você poderá adicionar ou alterar contas.\nBasta abrir as Configurações do sistema e clicar em Usuários."
+    }) : ({
+        begin: "To begin, click your user name",
+        password: "Type your password",
+        forgot: "Did you forget your password? Please type your password again.",
+        turnOff: "Turn off computer",
+        hint: "After you log on, you can add or change accounts.\nJust go to System Settings and click Users."
+    })
     property int current: (userModel && userModel.lastIndex >= 0) ? userModel.lastIndex : 0
     property string errorText: ""
 
@@ -16,7 +34,7 @@ Rectangle {
     Connections {
         target: sddm
         function onLoginFailed() {
-            root.errorText = "Did you forget your password? Please type your password again."
+            root.errorText = root.tr.forgot
             pw.text = ""
             pw.forceActiveFocus()
         }
@@ -44,7 +62,7 @@ Rectangle {
         anchors { right: divider.left; rightMargin: 34 * root.s; bottom: parent.verticalCenter; bottomMargin: 4 * root.s }
     }
     Text {
-        text: "To begin, click your user name"
+        text: root.tr.begin
         color: "white"
         font { family: tahoma.name; pixelSize: Math.round(14 * root.s) }
         anchors { right: logo.right; top: logo.bottom; topMargin: 14 * root.s }
@@ -86,7 +104,7 @@ Rectangle {
                     visible: sel
                     anchors { left: uname.left; top: uname.bottom; topMargin: 6 * root.s }
                     spacing: 4 * root.s
-                    Text { text: "Type your password"; color: "white"; font { family: tahoma.name; pixelSize: Math.round(11 * root.s) } }
+                    Text { text: root.tr.password; color: "white"; font { family: tahoma.name; pixelSize: Math.round(11 * root.s) } }
                     Row {
                         spacing: 6 * root.s
                         Rectangle {
@@ -137,14 +155,14 @@ Rectangle {
         Image { source: offArea.containsMouse ? "images/turnoff-hot.png" : "images/turnoff.png"
                 width: 26 * root.s; height: 26 * root.s; smooth: true
                 MouseArea { id: offArea; anchors.fill: parent; hoverEnabled: true; onClicked: sddm.powerOff() } }
-        Text { text: "Turn off computer"; color: "white"; anchors.verticalCenter: parent.verticalCenter
+        Text { text: root.tr.turnOff; color: "white"; anchors.verticalCenter: parent.verticalCenter
                font { family: tahoma.name; pixelSize: Math.round(14 * root.s) }
                MouseArea { anchors.fill: parent; onClicked: sddm.powerOff() } }
     }
     Text {
         anchors { right: parent.right; rightMargin: 24 * root.s; verticalCenter: bottom.verticalCenter }
         horizontalAlignment: Text.AlignRight
-        text: "After you log on, you can add or change accounts.\nJust go to System Settings and click Users."
+        text: root.tr.hint
         color: "white"; font { family: tahoma.name; pixelSize: Math.round(11 * root.s) }
     }
 }

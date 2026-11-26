@@ -16,7 +16,7 @@ Everything taken from the disc stays on your computer.
 - **Fonts and wallpaper:** Tahoma, Trebuchet MS and Franklin Gothic, plus Bliss.
 - **Startup screens:** the XP "welcome" splash after login, a Welcome-style lock-screen background and, optionally, the XP Welcome login screen.
 - **Colour schemes:** Blue, Olive Green and Silver, the three Luna colour schemes.
-- **Language:** the Start button and menu follow Plasma's language: "start" in English, "iniciar" and XP's Portuguese menu labels in Português (Brasil).
+- **Language:** English and Brazilian Portuguese with XP's own wording ("start"/"iniciar", "welcome"/"bem-vindo"), following the system language.
 - **Games:** borderless-windowed games go above the taskbar (a small KWin script makes them real fullscreen).
 
 ## Requirements
@@ -72,9 +72,19 @@ Switch with `install.sh`, not just the Global Theme page in System Settings: the
 
 ## Language
 
-The Start button and Start menu follow Plasma's language (System Settings → Language & Time → Region & Language → Language):
-English shows "start", Português (Brasil) shows "iniciar" with XP's Portuguese labels.
-To force one, set the widget's `language` option to `en` or `pt_BR`.
+Everything with text follows the system language, in English or Brazilian Portuguese (Português do Brasil), using Windows XP's own wording:
+
+| | English | Português (Brasil) |
+|---|---|---|
+| Start button | start | iniciar |
+| Start menu, Turn off dialog | All Programs, My Documents, Turn Off… | Todos os programas, Meus documentos, Desativar… |
+| Splash after login | welcome | bem-vindo |
+| Login screen | To begin, click your user name | Para começar, clique no seu nome de usuário |
+
+The desktop parts follow Plasma's language (System Settings → Language & Time → Region & Language → Language).
+The login screen follows the system locale (`LANG`) that SDDM runs with.
+Any other language falls back to English.
+To force the Start menu to one language, set the widget's `language` option to `en` or `pt_BR`.
 
 ## Uninstall
 

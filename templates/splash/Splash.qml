@@ -6,6 +6,12 @@ Rectangle {
     color: "#5A7EDC"
     property int stage
     readonly property real s: Math.max(1, height / 768)
+    // English or Brazilian Portuguese, following the system language
+    readonly property bool pt: {
+        const l = (Qt.uiLanguages && Qt.uiLanguages.length) ? Qt.uiLanguages[0] : Qt.locale().name
+        return l.toLowerCase().startsWith("pt")
+    }
+
 
     Rectangle {                       // top band
         id: top
@@ -39,7 +45,7 @@ Rectangle {
         anchors.fill: parent
         opacity: 0
         Text {
-            text: "welcome"
+            text: root.pt ? "bem-vindo" : "welcome"
             color: "#FFFFFF"
             font { family: "Franklin Gothic Medium"; italic: true; pixelSize: Math.round(48 * root.s) }
             anchors { right: parent.horizontalCenter; rightMargin: Math.round(28 * root.s); verticalCenter: parent.verticalCenter }
