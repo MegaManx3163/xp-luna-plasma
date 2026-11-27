@@ -1,0 +1,14 @@
+{
+    "KPackageStructure": "KWin/Script",
+    "KPlugin": {
+        "Authors": [{ "Name": "XP Luna" }],
+        "Description": "Windows XP window shortcuts: Win+M minimizes all windows, Win+Shift+M restores them",
+        "EnabledByDefault": true,
+        "Id": "xpshortcuts",
+        "License": "GPL-3.0-or-later",
+        "Name": "XP window shortcuts",
+        "Version": "0.1"
+    },
+    "X-Plasma-API": "javascript",
+    "X-Plasma-MainScript": "code/main.js"
+}

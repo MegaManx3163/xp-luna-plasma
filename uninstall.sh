@@ -23,12 +23,14 @@ kwriteconfig6 --notify --file kdeglobals --group General --key smallestReadableF
 kwriteconfig6 --notify --file kdeglobals --group WM --key activeFont --delete
 kwriteconfig6 --file ksplashrc --group KSplash --key Theme org.kde.breeze.desktop
 kwriteconfig6 --file kwinrc --group Plugins --key xpborderlessfullscreenEnabled false
+kwriteconfig6 --file kwinrc --group Plugins --key xpshortcutsEnabled false
+command -v gdbus >/dev/null && python3 shortcuts/xp_shortcuts.py --remove
 kwriteconfig6 --notify --file kscreenlockerrc --group Greeter --group Wallpaper --group org.kde.image --group General --key Image --delete
 
 rm -rf "$D"/color-schemes/XPLuna*.colors "$D"/aurorae/themes/xp-luna-* "$D"/plasma/desktoptheme/xp-luna-* \
        "$D"/plasma/look-and-feel/org.local.xp-luna-*.desktop "$D"/plasma/plasmoids/org.local.xpstartmenu \
        "$D"/icons/xp-luna "$D"/icons/xp-luna-cursors ~/.icons/xp-luna-cursors "$D"/sounds/xp-luna \
-       "$D"/wallpapers/XPBliss "$D"/wallpapers/XPWelcome "$D"/fonts/xp-luna "$D"/kwin/scripts/xpborderlessfullscreen \
+       "$D"/wallpapers/XPBliss "$D"/wallpapers/XPWelcome "$D"/fonts/xp-luna "$D"/kwin/scripts/xpborderlessfullscreen "$D"/kwin/scripts/xpshortcuts \
        ~/.config/Kvantum/XPLuna*
 systemctl --user disable xp-luna-sounds.service >/dev/null 2>&1 || true
 rm -f "${XDG_CONFIG_HOME:-$HOME/.config}/systemd/user/xp-luna-sounds.service"

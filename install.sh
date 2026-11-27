@@ -87,6 +87,7 @@ for k in build/Kvantum/*; do rm -rf ~/.config/Kvantum/"$(basename "$k")"; cp -r 
 mkdir -p "$D/kwin/scripts"
 for k in kwin/*/; do n=$(basename "$k"); rm -rf "$D/kwin/scripts/$n"; cp -r "$k" "$D/kwin/scripts/$n"; done
 kwriteconfig6 --file kwinrc --group Plugins --key xpborderlessfullscreenEnabled true
+kwriteconfig6 --file kwinrc --group Plugins --key xpshortcutsEnabled true
 "$QDBUS" org.kde.KWin /KWin reconfigure >/dev/null 2>&1 || true
 "$QDBUS" org.kde.KWin /Scripting org.kde.kwin.Scripting.start >/dev/null 2>&1 || true
 # Windows XP logon / logoff / shutdown sounds (Plasma 6 has no session sounds of its own)
@@ -171,5 +172,7 @@ if grep -q 'plugin=org.local.xpstartmenu' ~/.config/plasma-org.kde.plasma.deskto
       w.currentConfigGroup = ['General']; w.writeConfig('variant', '$VAR'); }); });" >/dev/null 2>&1 || true
   systemctl --user restart plasma-plasmashell 2>/dev/null || true
 fi
+# Windows XP keyboard shortcuts (Win+E, Win+R, Win+Pause, Ctrl+Shift+Esc, ...)
+command -v gdbus >/dev/null && python3 shortcuts/xp_shortcuts.py || echo "note: gdbus not found, XP shortcuts not set"
 "$QDBUS" org.kde.KWin /KWin reconfigure >/dev/null 2>&1 || true
 echo "Done: XP Luna ($VAR) applied. Log out and back in once so the title-bar font and splash take effect."

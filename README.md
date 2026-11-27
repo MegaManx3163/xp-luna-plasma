@@ -87,6 +87,27 @@ The login screen follows the system locale (`LANG`) that SDDM runs with.
 Any other language falls back to English.
 To force the Start menu to one language, set the widget's `language` option to `en` or `pt_BR`.
 
+## Keyboard shortcuts
+
+`--apply` sets Windows XP's shortcuts. They can all be changed in System Settings → Keyboard → Shortcuts.
+
+| Keys | Windows XP | Opens on Plasma |
+|---|---|---|
+| Win, Ctrl+Esc | Start menu | XP Start menu |
+| Win+Pause/Break | System Properties | Info Center |
+| Win+E | My Computer / Explorer | Dolphin |
+| Win+R | Run | KRunner |
+| Win+F | Search | KRunner |
+| Win+M, Win+Shift+M | Minimize all, undo | Minimize all windows, restore them |
+| Win+D | Show desktop | Show desktop (Plasma default) |
+| Win+L | Lock computer | Lock screen (Plasma default) |
+| Win+U | Utility Manager | Accessibility settings |
+| Win+F1 | Help and Support | Help Center |
+| Ctrl+Shift+Esc | Task Manager | System Monitor |
+
+Keys XP needs are taken from whatever had them: Win+R from Konsole (which keeps Ctrl+Alt+T) and Win+F1 from "switch to desktop 1" (which keeps Ctrl+F1).
+`./uninstall.sh` removes the XP shortcuts again.
+
 ## Uninstall
 
 ```sh
@@ -112,6 +133,7 @@ If you used `--layout`, restore your old panels from `./backup/<date>/` (the scr
 - `kvantum.py` builds the Kvantum widget theme.
 - `templates/` holds the QML for the Start menu, splash and login screen.
 - `kwin/` holds the KWin script for borderless games.
+- `shortcuts/xp_shortcuts.py` sets the XP keyboard shortcuts; `kwin/xpshortcuts` adds Win+M.
 - `session/` holds the systemd user service that plays the XP logon / logoff / shutdown sounds.
 
 ## Legal
