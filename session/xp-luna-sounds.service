@@ -1,0 +1,17 @@
+[Unit]
+Description=Windows XP logon / logoff sounds (XP Luna theme)
+# start once the desktop is up; stop (play the logoff/shutdown sound) before the
+# desktop and the audio server go away
+After=graphical-session.target pipewire.service pipewire-pulse.service wireplumber.service
+PartOf=graphical-session.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=%h/.local/share/xp-luna/xp-luna-sound login
+ExecStop=%h/.local/share/xp-luna/xp-luna-sound logout
+TimeoutStartSec=20
+TimeoutStopSec=20
+
+[Install]
+WantedBy=plasma-workspace.target

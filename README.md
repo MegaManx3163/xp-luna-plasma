@@ -13,6 +13,7 @@ Everything taken from the disc stays on your computer.
 - **Start button and Start menu:** a two-column XP Start menu with pinned and most-used programs, My Documents / My Computer / Control Panel, All Programs, search, Log Off and XP's **Turn off computer** dialog (Stand By, Turn Off, Restart).
 - **Widgets in every Qt/KDE app:** XP push buttons, checkboxes, radio buttons, scrollbars, tabs, progress bars and sliders (Kvantum).
 - **Icons, cursors and sounds:** XP's icons mapped onto KDE names, XP's cursors and XP's sound scheme.
+- **Session sounds:** XP's startup sound when you log in after booting (the logon sound for later logins), and its shutdown sound when you shut down or restart (the logoff sound when you only log off). A small systemd user service plays them, because Plasma 6 has no session sounds of its own.
 - **Fonts and wallpaper:** Tahoma, Trebuchet MS and Franklin Gothic, plus Bliss.
 - **Startup screens:** the XP "welcome" splash after login, a Welcome-style lock-screen background and, optionally, the XP Welcome login screen.
 - **Colour schemes:** Blue, Olive Green and Silver, the three Luna colour schemes.
@@ -111,6 +112,7 @@ If you used `--layout`, restore your old panels from `./backup/<date>/` (the scr
 - `kvantum.py` builds the Kvantum widget theme.
 - `templates/` holds the QML for the Start menu, splash and login screen.
 - `kwin/` holds the KWin script for borderless games.
+- `session/` holds the systemd user service that plays the XP logon / logoff / shutdown sounds.
 
 ## Legal
 

@@ -114,8 +114,8 @@ PlasmoidItem {
             Keys.onEscapePressed: turnOffDialog.visible = false
             onCancel: turnOffDialog.visible = false
             onStandBy: { turnOffDialog.visible = false; root.run("systemctl suspend") }
-            onTurnOff: { turnOffDialog.visible = false; root.run("qdbus6 org.kde.Shutdown /Shutdown org.kde.Shutdown.logoutAndShutdown") }
-            onRestart: { turnOffDialog.visible = false; root.run("qdbus6 org.kde.Shutdown /Shutdown org.kde.Shutdown.logoutAndReboot") }
+            onTurnOff: { turnOffDialog.visible = false; root.run("touch \"${XDG_RUNTIME_DIR:-/tmp}/xp-luna-ending\"; qdbus6 org.kde.Shutdown /Shutdown org.kde.Shutdown.logoutAndShutdown") }
+            onRestart: { turnOffDialog.visible = false; root.run("touch \"${XDG_RUNTIME_DIR:-/tmp}/xp-luna-ending\"; qdbus6 org.kde.Shutdown /Shutdown org.kde.Shutdown.logoutAndReboot") }
         }
         function openCentered() {
             const g = root.screenGeometry

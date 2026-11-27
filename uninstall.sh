@@ -30,6 +30,10 @@ rm -rf "$D"/color-schemes/XPLuna*.colors "$D"/aurorae/themes/xp-luna-* "$D"/plas
        "$D"/icons/xp-luna "$D"/icons/xp-luna-cursors ~/.icons/xp-luna-cursors "$D"/sounds/xp-luna \
        "$D"/wallpapers/XPBliss "$D"/wallpapers/XPWelcome "$D"/fonts/xp-luna "$D"/kwin/scripts/xpborderlessfullscreen \
        ~/.config/Kvantum/XPLuna*
+systemctl --user disable xp-luna-sounds.service >/dev/null 2>&1 || true
+rm -f "${XDG_CONFIG_HOME:-$HOME/.config}/systemd/user/xp-luna-sounds.service"
+rm -rf "$D/xp-luna"
+systemctl --user daemon-reload 2>/dev/null || true
 fc-cache -f >/dev/null 2>&1 || true
 "$QDBUS" org.kde.KWin /KWin reconfigure >/dev/null 2>&1 || true
 

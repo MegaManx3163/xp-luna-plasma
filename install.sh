@@ -89,6 +89,14 @@ for k in kwin/*/; do n=$(basename "$k"); rm -rf "$D/kwin/scripts/$n"; cp -r "$k"
 kwriteconfig6 --file kwinrc --group Plugins --key xpborderlessfullscreenEnabled true
 "$QDBUS" org.kde.KWin /KWin reconfigure >/dev/null 2>&1 || true
 "$QDBUS" org.kde.KWin /Scripting org.kde.kwin.Scripting.start >/dev/null 2>&1 || true
+# Windows XP logon / logoff / shutdown sounds (Plasma 6 has no session sounds of its own)
+if [ -d build/sounds/xp-luna ] && command -v systemctl >/dev/null; then
+  mkdir -p "$D/xp-luna" "${XDG_CONFIG_HOME:-$HOME/.config}/systemd/user"
+  install -m 755 session/xp-luna-sound "$D/xp-luna/xp-luna-sound"
+  install -m 644 session/xp-luna-sounds.service "${XDG_CONFIG_HOME:-$HOME/.config}/systemd/user/"
+  systemctl --user daemon-reload
+  systemctl --user enable xp-luna-sounds.service >/dev/null 2>&1 || true
+fi
 echo "Installed into $D"
 
 # ------------------------------------------------------------------ login screen (optional, system-wide)
