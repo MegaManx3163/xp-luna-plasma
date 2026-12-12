@@ -1,8 +1,12 @@
 [Unit]
 Description=Windows XP logon / logoff sounds (XP Luna theme)
 # start once the desktop is up; stop (play the logoff/shutdown sound) before the
-# desktop and the audio server go away
-After=graphical-session.target pipewire.service pipewire-pulse.service wireplumber.service
+# desktop and the audio server go away.
+# Ordered after plasma-workspace.target and pulled in by graphical-session.target:
+# plasma-workspace.target is itself Before=graphical-session.target, so being
+# After=graphical-session.target while WantedBy=plasma-workspace.target formed an
+# ordering cycle and systemd silently deleted this job on every login.
+After=plasma-workspace.target pipewire.service pipewire-pulse.service wireplumber.service
 PartOf=graphical-session.target
 
 [Service]
@@ -14,4 +18,4 @@ TimeoutStartSec=20
 TimeoutStopSec=20
 
 [Install]
-WantedBy=plasma-workspace.target
+WantedBy=graphical-session.target
